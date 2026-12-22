@@ -36,8 +36,13 @@ if st.session_state.expenses:
     st.subheader("Your Expenses")
     st.dataframe(df, use_container_width=True)
 
-    total = df["Amount"].sum()
-    st.metric("Total Spending", "PKR " + format(total, ",.0f"))
+        total = df["Amount"].sum()
+    top_category = df.groupby("Category")["Amount"].sum().idxmax()
+
+    col1, col2, col3 = st.columns(3)
+    col1.metric("Total Spending", "PKR " + format(total, ",.0f"))
+    col2.metric("Total Entries", len(df))
+    col3.metric("Top Category", top_category)
 
     st.subheader("Spending by Category")
     category_data = df.groupby("Category")["Amount"].sum().sort_values(ascending=False)
