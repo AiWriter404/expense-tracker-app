@@ -40,3 +40,20 @@ if st.session_state.expenses:
     st.metric("Total Spending", f"PKR {df['Amount'].sum():,.0f}")
 else:
     st.info("No expenses added yet. Add your first expense above.")
+    st.metric("Total Spending", f"PKR {df['Amount'].sum():,.0f}")
+    st.subheader("Spending by Category")
+    category_data = df.groupby("Category")["Amount"].sum().sort_values(ascending=False)
+    st.bar_chart(category_data)
+
+    st.subheader("Category Summary")
+    summary = category_data.reset_index()
+    summary.columns = ["Category", "Total Amount"]
+    st.dataframe(summary, use_container_width=True)
+
+    csv = df.to_csv(index=False).encode("utf-8")
+    st.download_button(
+        "Download Expenses CSV",
+        csv,
+        "my_expenses.csv",
+        "text/csv"
+    )
