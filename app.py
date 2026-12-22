@@ -30,17 +30,15 @@ if submitted and amount > 0:
         "Note": note
     })
     st.success("Expense added successfully.")
-
 if st.session_state.expenses:
     df = pd.DataFrame(st.session_state.expenses)
 
     st.subheader("Your Expenses")
     st.dataframe(df, use_container_width=True)
 
-    st.metric("Total Spending", f"PKR {df['Amount'].sum():,.0f}")
-else:
-    st.info("No expenses added yet. Add your first expense above.")
-    st.metric("Total Spending", f"PKR {df['Amount'].sum():,.0f}")
+    total = df["Amount"].sum()
+    st.metric("Total Spending", "PKR " + format(total, ",.0f"))
+
     st.subheader("Spending by Category")
     category_data = df.groupby("Category")["Amount"].sum().sort_values(ascending=False)
     st.bar_chart(category_data)
@@ -57,3 +55,5 @@ else:
         "my_expenses.csv",
         "text/csv"
     )
+else:
+    st.info("No expenses added yet. Add your first expense above.")
