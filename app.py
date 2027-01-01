@@ -12,7 +12,7 @@ INCOME_FILE = Path("income.csv")
 BUDGET_FILE = Path("budgets.json")
 CATEGORIES = ["Food", "Transport", "Shopping", "Bills", "Health", "Entertainment",
               "Sarim", "Hina", "Umar", "Petrol", "Dry Fruits", "Fruits", "Roti", "Grocery", "Cylinder",
-              "Donation", "Shadi", "Guests", "Other"]
+              "Donation", "Shadi", "Guests", "Sabzi", "Other"]
 SOURCES = ["Salary", "Freelance", "Business", "Gift", "Other"]
 EXPENSE_COLS = ["Date", "Category", "Amount", "Note"]
 INCOME_COLS = ["Date", "Source", "Amount"]
